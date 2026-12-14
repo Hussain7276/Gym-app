@@ -1,22 +1,28 @@
+
 FROM python:3.11-slim
 
 WORKDIR /app
 
-# Install OS deps
+# Install system dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    libpq-dev gcc && rm -rf /var/lib/apt/lists/*
+    libpq-dev gcc \
+    && rm -rf /var/lib/apt/lists/*
 
-# Install Python deps first (layer caching)
+# Copy dependencies
 COPY requirements.txt .
+
+# Install Python dependencies
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy application code
+# Copy application
 COPY . .
 
-# Non-root user for security
+# Create non-root user
 RUN useradd --create-home gymos && chown -R gymos /app
+
 USER gymos
 
-EXPOSE 8000
+EXPOSE 3000
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Start FastAPI using Render's PORT
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-3000}"]
