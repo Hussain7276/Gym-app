@@ -1,0 +1,28 @@
+
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "gym-frontend": {
+      "root": "gym-frontend",
+      "framework": "vite"
+    },
+    "gymos-backend": {
+      "root": "gymos-backend",
+      "framework": "fastapi"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "gymos-backend"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "gym-frontend"
+      }
+    }
+  ]
+}
