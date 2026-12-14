@@ -25,3 +25,15 @@ build/
 # IDE files
 .vscode/
 .idea/
+
+# Test and coverage files
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

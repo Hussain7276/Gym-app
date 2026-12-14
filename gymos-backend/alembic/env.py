@@ -64,15 +64,18 @@ def do_run_migrations(connection: Connection) -> None:
 
 
 async def run_async_migrations() -> None:
-    # Use create_async_engine directly with the async URL (asyncpg driver).
-    # This avoids async_engine_from_config accidentally picking up a sync URL.
+    """Run migrations using the async PostgreSQL connection."""
+
     connectable = create_async_engine(
-        settings.DATABASE_URL,   # must be postgresql+asyncpg://...
+        settings.DATABASE_URL,
         poolclass=pool.NullPool,
     )
-    async with connectable.connect() as connection:
-        await connection.run_sync(do_run_migrations)
-    await connectable.dispose()
+
+    try:
+        async with connectable.connect() as connection:
+            await connection.run_sync(do_run_migrations)
+    finally:
+        await connectable.dispose()
 
 
 def run_migrations_online() -> None:
