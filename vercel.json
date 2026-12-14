@@ -3,7 +3,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "services": {
     "gym-frontend": {
-      "root": "gym-frontend",
+      "root": "my-app",
       "framework": "vite"
     },
     "gymos-backend": {
