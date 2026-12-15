@@ -39,10 +39,7 @@ export const gymService = {
     deleteExpense:        (id)       => api.delete(`/api/v1/expenses/${id}`),
 
     // Billing
-    createInvoice:        (data)     => api.post('/api/v1/billing/invoices', data),
     getInvoices:          (params)   => api.get('/api/v1/billing/invoices', { params }),
-    markInvoicePaid:      (id)       => api.put(`/api/v1/billing/invoices/${id}/mark-paid`),
-
     // Dashboard
     getDashboard:         ()         => api.get('/api/v1/dashboard/stats'),
 
